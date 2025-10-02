@@ -1,0 +1,137 @@
+
+/* --- Container --- */
+.notes-container {
+    padding: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Section Headers --- */
+.notes-section h2 {
+    color: #5f6368;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 40px 0 20px 0;
+}
+
+/* --- Grid --- */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+/* --- Note Card --- */
+.note-card {
+    background: #fff;
+    border: 1px solid #e8eaed;
+    border-radius: 8px;
+    padding: 16px;
+    position: relative;
+    transition: border-color 0.15s ease;
+    min-height: 100px;
+    cursor: default;
+}
+
+.note-card:hover {
+    border-color: #dadce0;
+}
+
+/* --- Content --- */
+.note-card h3 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0 0 8px 0;
+    color: #202124;
+    line-height: 1.25;
+}
+
+.note-card p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+    color: #5f6368;
+}
+
+/* --- Actions --- */
+.pin-btn,
+.delete-btn {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.note-card:hover .pin-btn,
+.note-card:hover .delete-btn {
+    opacity: 1;
+}
+
+.pin-btn:hover,
+.delete-btn:hover {
+    background-color: rgba(60, 64, 67, 0.08);
+}
+
+.pin-btn:active,
+.delete-btn:active {
+    background-color: rgba(60, 64, 67, 0.12);
+}
+
+.pin-btn {
+    top: 8px;
+    right: 8px;
+    color: #5f6368;
+}
+
+.delete-btn {
+    bottom: 8px;
+    right: 8px;
+    color: #5f6368;
+}
+
+/* --- Pinned State --- */
+.notes-section:first-child .note-card {
+    background: #fef7e0;
+    border-color: #feefc3;
+}
+
+/* --- Responsive --- */
+@media (max-width: 600px) {
+    .notes-container {
+        padding: 16px;
+    }
+    
+    .notes-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .pin-btn,
+    .delete-btn {
+        opacity: 0.6;
+    }
+}
+
+/* --- Focus States --- */
+.pin-btn:focus-visible,
+.delete-btn:focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+}
+
+/* --- Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
